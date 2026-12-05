@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100a35">
+<title>LUDO ADDA — Play Together</title>
+<style>
+:root{--bg:#090720;--panel:#24106b;--panel2:#111b60;--cyan:#16d9ff;--purple:#a33cff;--green:#19d66b;--gold:#ffd43b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#21105c 0,#0b0827 48%,#070619 100%);color:#fff;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:14px 14px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:1px}.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe76b,#ff9a00 45%,#8b35ff 46%,#1d4dff);border:2px solid #fff;box-shadow:0 0 18px #9d44ff;font-size:24px}
+.pill{border:1px solid #8055ff;background:#21105d;border-radius:20px;padding:8px 12px;font-size:13px;color:#ffe78c}
+.banner{border:1px solid #ffca44;border-radius:14px;padding:15px 14px;margin-bottom:16px;background:linear-gradient(110deg,#192c9d,#7021b6 55%,#102b91);box-shadow:0 0 16px #612bff;text-align:center}
+.banner strong{display:block;font-size:21px;color:#ffe66b;text-shadow:0 2px #7c1c5c}.banner span{font-size:12px;color:#fff}
+.panel{border:1px solid #8a4aff;border-radius:20px;padding:16px;margin:14px 0;background:linear-gradient(135deg,rgba(39,32,143,.97),rgba(91,20,151,.94));box-shadow:0 0 14px #692cff66,inset 0 0 16px #a64bff22}
+.panel h2{font-size:18px;margin:0 0 13px;letter-spacing:.5px}.row{display:flex;gap:10px}.field{min-width:0;flex:1;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:700;background:#fff;color:#20154c}.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(180deg,#ffb34c,#ff563e);box-shadow:0 4px 0 #a72d62;cursor:pointer}.btn:active{transform:translateY(2px);box-shadow:none}.btn.blue{background:linear-gradient(#398aff,#1646c9);box-shadow:0 4px 0 #102c80}.btn.green{background:linear-gradient(#34e879,#08a94c);box-shadow:0 4px 0 #08733a}.btn.purple{background:linear-gradient(#b25aff,#6c24d5);box-shadow:0 4px 0 #40108d}
+.open{display:flex;align-items:center;justify-content:space-between;cursor:pointer}.open h2{margin:0}.treasure{font-size:30px}
+.challenge{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid #2a8cff;border-radius:14px;padding:12px;margin:12px 0;background:linear-gradient(110deg,#21075c,#101d65);box-shadow:0 0 10px #8a27ff88}
+.person{display:flex;align-items:center;gap:9px;min-width:0}.avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#a66cff,#2648bd);border:2px solid #8c75ff}.person b{font-size:14px;overflow-wrap:anywhere}.amount{font-weight:900;background:#174ecb;border:1px solid #62aaff;border-radius:24px;padding:10px 12px;white-space:nowrap;font-size:13px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;gap:2px;padding:10px 5px max(12px,env(safe-area-inset-bottom));background:rgba(28,20,77,.97);border:1px solid #5534aa;border-bottom:0;border-radius:22px 22px 0 0;backdrop-filter:blur(12px);z-index:5}
+nav button{border:0;background:none;color:#e9e5ff;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:55px}nav i{font-style:normal;font-size:22px}
+.screen{display:none}.screen.active{display:block}
+.notice{font-size:12px;color:#cfc6ff;line-height:1.5;text-align:center;margin:16px 4px}
+.modal{display:none;position:fixed;inset:0;background:#050316dd;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(430px,100%);background:#21105d;border:1px solid #a65aff;border-radius:20px;padding:20px;box-shadow:0 0 25px #7c32ff}.dialog h2{margin-top:0}.dialog p{color:#ded5ff;font-size:14px;line-height:1.5}.close{float:right;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.board{width:100%;max-width:390px;aspect-ratio:1;margin:15px auto;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);border:3px solid #eee;border-radius:8px;overflow:hidden;background:#fff}
+.home{display:grid;place-items:center;padding:10%;border:1px solid #fff}.home.red{grid-area:1/1/7/7;background:#e83d42}.home.green{grid-area:1/10/7/16;background:#24b65e}.home.yellow{grid-area:10/10/16/16;background:#f0ca21}.home.blue{grid-area:10/1/16/7;background:#39a8ed}
+.dots{width:100%;height:100%;background:#fff;border-radius:18%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10%;padding:15%}.dots span{border-radius:50%;border:2px solid #555;background:#ddd}
+.center{grid-area:7/7/10/10;background:conic-gradient(#e83d42 0 25%,#f0ca21 0 50%,#39a8ed 0 75%,#24b65e 0);border:1px solid #aaa}
+.tile{background:#fff;border:1px solid #ccc}.tile.red{background:#ef7777}.tile.green{background:#8de0a9}.tile.yellow{background:#f8e67a}.tile.blue{background:#8bd2f5}
+.game-actions{display:flex;justify-content:center;gap:12px;align-items:center}.dice{width:55px;height:55px;border-radius:12px;background:#fff;color:#24105d;display:grid;place-items:center;font-size:32px;font-weight:900;box-shadow:0 0 15px #fff8}
+.small{font-size:12px;color:#d5caff}
+@media(max-width:380px){.row{flex-direction:column}.challenge{gap:6px}.amount{padding:8px}.btn{padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">♛</div><div>LUDO <span style="color:#ffdc4d">ADDA</span><div style="font-size:10px;letter-spacing:3px;color:#b9adff">PLAY • ENJOY • CONNECT</div></div></div><div class="pill">⭐ <span id="points">1000</span> pts</div></header>
+
+<section id="home" class="screen active">
+<div class="banner"><strong>🎮 LUDO ADDA</strong><span>বন্ধুদের সঙ্গে খেলুন • আনন্দ করুন • নতুন বন্ধু বানান</span></div>
+<div class="panel">
+<h2>⚔️ CREATE BATTLE</h2>
+<div class="row"><input class="field" id="battleName" type="text" placeholder="ম্যাচের নাম লিখুন"><button class="btn" onclick="createBattle()">Create</button></div>
+<p class="small">ফ্রি-প্লে ম্যাচ তৈরি করুন। এখানে কোনো টাকা জমা বা বাজি নেই।</p>
+</div>
+<div class="panel open" onclick="showTab('requests')"><h2>🎮 Open Requests</h2><span class="treasure">➡️</span></div>
+<h2 style="font-size:18px;margin:20px 4px 8px">✨ খেলতে পারেন</h2>
+<div id="challenges">
+<div class="challenge"><div class="person"><div class="avatar">🧑</div><b>বন্ধু ১</b></div><div class="amount">100 pts</div><button class="btn green" onclick="joinGame('বন্ধু ১')">Play</button></div>
+<div class="challenge"><div class="person"><div class="avatar">👩</div><b>বন্ধু ২</b></div><div class="amount">200 pts</div><button class="btn green" onclick="joinGame('বন্ধু ২')">Play</button></div>
+<div class="challenge"><div class="person"><div class="avatar">🧑‍🚀</div><b>বন্ধু ৩</b></div><div class="amount">150 pts</div><button class="btn green" onclick="joinGame('বন্ধু ৩')">Play</button></div>
+</div>
+</section>
+
+<section id="requests" class="screen"><div class="panel"><h2>🎮 OPEN REQUESTS</h2><p class="small">এখানে আপনার তৈরি করা ডেমো ম্যাচ দেখা যাবে।</p><div id="requestList"><p class="small">এখনও কোনো ম্যাচ তৈরি হয়নি। Home থেকে Create চাপুন।</p></div></div></section>
+<section id="game" class="screen"><div class="panel"><h2>🎲 LUDO BOARD</h2><p class="small" id="gameTitle">বন্ধুদের সঙ্গে খেলা শুরু করুন</p>
+<div class="board">
+<div class="home red"><div class="dots"><span></span><span></span><span></span><span></span></div></div>
+<div class="home green"><div class="dots"><span></span><span></span><span></span><span></span></div></div>
+<div class="home blue"><div class="dots"><span></span><span></span><span></span><span></span></div></div>
+<div class="home yellow"><div class="dots"><span></span><span></span><span></span><span></span></div></div>
+<div class="center"></div>
+</div>
+<div class="game-actions"><div class="dice" id="dice">⚄</div><button class="btn blue" onclick="rollDice()">পাশা ফেলুন</button></div>
+<p class="small" id="turnText" style="text-align:center">ডেমো বোর্ড — পাশা ফেলে দেখুন</p></div></section>
+<section id="support" class="screen"><div class="panel"><h2>💬 SUPPORT</h2><p>সাহায্য দরকার? এই ডেমো সাইটে Support বিভাগটি তৈরি আছে। বাস্তব সাপোর্ট চালু করতে যোগাযোগের ব্যবস্থা যোগ করতে হবে।</p></div></section>
+<section id="refer" class="screen"><div class="panel"><h2>👥 REFER FRIENDS</h2><p>বন্ধুদের সঙ্গে LUDO ADDA শেয়ার করুন।</p><button class="btn purple" onclick="shareSite()">Share Website</button></div></section>
+<section id="wallet" class="screen"><div class="panel"><h2>👛 DEMO WALLET</h2><div style="font-size:32px;font-weight:900;color:#ffe36a"><span id="walletPoints">1000</span> pts</div><p class="small">এগুলো শুধু ডেমো পয়েন্ট। কোনো বাস্তব টাকা নয়; জমা বা উত্তোলন করা যায় না।</p></div></section>
+<section id="setting" class="screen"><div class="panel"><h2>⚙️ SETTINGS</h2><p>ওয়েবসাইট: LUDO ADDA</p><p class="small">ভাষা: বাংলা • মোড: Free Play</p><button class="btn blue" onclick="alert('LUDO ADDA ডেমো ভার্সন')">About</button></div></section>
+<p class="notice">LUDO ADDA — একটি ফ্রি-প্লে ডেমো। বাস্তব অনলাইন মাল্টিপ্লেয়ার চালু করতে সার্ভার, অ্যাকাউন্ট ও নিরাপত্তা ব্যবস্থা যুক্ত করতে হবে।</p>
+</div>
+<nav>
+<button onclick="showTab('home')"><i>🎮</i>Home</button><button onclick="showTab('support')"><i>💬</i>Support</button><button onclick="showTab('refer')"><i>👥</i>Refer</button><button onclick="showTab('wallet')"><i>👛</i>Wallet</button><button onclick="showTab('setting')"><i>⚙️</i>Setting</button>
+</nav>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle">LUDO ADDA</h2><p id="modalText"></p><button class="btn purple" onclick="closeModal()">ঠিক আছে</button></div></div>
+<script>
+let points=1000, lastGame='বন্ধুদের ম্যাচ';
+function showTab(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function popup(title,msg){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=msg;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function updatePoints(){document.getElementById('points').textContent=points;document.getElementById('walletPoints').textContent=points}
+function createBattle(){let name=document.getElementById('battleName').value.trim();if(!name){popup('ম্যাচের নাম দিন','আপনার ম্যাচের জন্য একটি নাম লিখুন।');return}let item=document.createElement('div');item.className='challenge';item.innerHTML='<div class="person"><div class="avatar">🎮</div><b></b></div><div class="amount">Free Play</div><button class="btn green">Play</button>';item.querySelector('b').textContent=name;item.querySelector('button').onclick=()=>joinGame(name);let list=document.getElementById('requestList');if(list.querySelector('p'))list.innerHTML='';list.prepend(item);document.getElementById('battleName').value='';popup('ম্যাচ তৈরি হয়েছে','আপনার ডেমো ম্যাচ Open Requests-এ যোগ হয়েছে।');showTab('requests')}
+function joinGame(name){lastGame=name;document.getElementById('gameTitle').textContent='আপনি খেলছেন: '+name;document.getElementById('turnText').textContent='পাশা ফেলুন — এটি একটি লোকাল ডেমো';showTab('game')}
+function rollDice(){let n=Math.floor(Math.random()*6)+1;document.getElementById('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][n];document.getElementById('turnText').textContent='আপনার পাশায় এসেছে '+n+' — ডেমো রোল';}
+function shareSite(){if(navigator.share){navigator.share({title:'LUDO ADDA',text:'চলো LUDO ADDA-তে ফ্রি লুডু খেলি!'})}else{popup('Share','আপনার সাইট অনলাইনে প্রকাশ হলে তার লিংক বন্ধুদের পাঠাতে পারবেন।')}}
+</script>
+</body></html>
